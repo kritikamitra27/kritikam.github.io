@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kritika Mitra — Portfolio 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:      #1C1C1E;
+    --mid:      #5A5A68;
+    --rule:     #D8D4CC;
+    --cream:    #F7F4EE;
+    --paper:    #FFFFFF;
+    --amber:    #B85C2C;
+    --amber-lt: #F0E8DF;
+    --serif:    'DM Serif Display', Georgia, serif;
+    --sans:     'DM Sans', system-ui, sans-serif;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .no-print { display: none !important; }
+    body { background: white; }
+    .section { page-break-inside: avoid; }
+    .case-grid { grid-template-columns: 1fr !important; }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(247,244,238,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 52px;
+  }
+  nav .logo {
+    font-family: var(--serif);
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a {
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--amber); }
+
+  /* ── LAYOUT ── */
+  .wrapper { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 52px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero-inner { width: 100%; padding: 5rem 0 4rem; }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 2rem; height: 1px;
+    background: var(--amber);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--amber);
+  }
+  .hero-desc {
+    max-width: 560px;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--mid);
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.25rem;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--mid);
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+  }
+  .hero-contact {
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+    font-size: 0.85rem; font-weight: 400;
+  }
+  .hero-contact a {
+    color: var(--mid); text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .hero-contact a:hover { color: var(--amber); border-color: var(--amber); }
+
+  /* ── SECTION SHARED ── */
+  .section { padding: 5rem 0; border-bottom: 1px solid var(--rule); }
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block; width: 1.5rem; height: 1px;
+    background: var(--amber);
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── ABOUT ── */
+  .about-body {
+    font-size: 1.05rem;
+    color: var(--mid);
+    max-width: 680px;
+    line-height: 1.8;
+  }
+  .about-body p + p { margin-top: 1.25rem; }
+  .about-body strong { color: var(--ink); font-weight: 500; }
+
+  /* ── EXPERTISE GRID ── */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: 1rem;
+  }
+  .expertise-card {
+    background: var(--paper);
+    padding: 2rem;
+  }
+  .expertise-card h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .expertise-card p {
+    font-size: 0.875rem;
+    color: var(--mid);
+    line-height: 1.65;
+  }
+
+  /* ── CASE STUDY ── */
+  .case-block { margin-bottom: 4rem; }
+  .case-block:last-child { margin-bottom: 0; }
+
+  .case-meta {
+    display: flex; gap: 2rem; flex-wrap: wrap;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .case-meta-item {}
+  .case-meta-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.25rem;
+  }
+  .case-meta-value {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .case-outcome-value {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--amber);
+  }
+
+  .case-title {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 680px) {
+    .case-grid { grid-template-columns: 1fr; }
+  }
+
+  .case-col h4 {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.75rem;
+  }
+  .case-col p {
+    font-size: 0.9rem;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  .case-divider {
+    height: 1px;
+    background: var(--rule);
+    margin: 3.5rem 0;
+  }
+
+  /* ── WRITING SAMPLE ── */
+  .writing-header {
+    border-left: 3px solid var(--amber);
+    padding-left: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .writing-header h3 {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    color: var(--ink);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .writing-note {
+    font-size: 0.78rem;
+    color: var(--mid);
+    font-style: italic;
+    margin-top: 0.5rem;
+  }
+  .writing-body {
+    max-width: 680px;
+    font-size: 0.97rem;
+    color: var(--mid);
+    line-height: 1.85;
+  }
+  .writing-body p + p { margin-top: 1.25rem; }
+  .writing-body strong { color: var(--ink); font-weight: 500; }
+
+  .principles {
+    background: var(--amber-lt);
+    border-left: 3px solid var(--amber);
+    padding: 1.5rem 2rem;
+    margin: 1.5rem 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .principles li {
+    font-size: 0.9rem;
+    color: var(--ink);
+    line-height: 1.7;
+    list-style: none;
+    padding: 0.3rem 0;
+  }
+  .principles li strong { color: var(--amber); }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  @media (max-width: 600px) { .contact-grid { grid-template-columns: 1fr; gap: 2rem; } }
+  .contact-headline {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--ink);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .contact-headline em { font-style: italic; color: var(--amber); }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+  .contact-link {
+    display: flex; gap: 1rem; align-items: center;
+    text-decoration: none; color: var(--mid);
+    font-size: 0.95rem;
+    transition: color 0.2s;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .contact-link:last-child { border-bottom: none; }
+  .contact-link:hover { color: var(--amber); }
+  .contact-link-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid);
+    width: 60px;
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── PRINT BUTTON ── */
+  .print-btn {
+    position: fixed;
+    bottom: 1.5rem; right: 1.5rem;
+    background: var(--amber);
+    color: white;
+    border: none;
+    padding: 0.65rem 1.25rem;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    box-shadow: 0 4px 16px rgba(184,92,44,0.3);
+    z-index: 200;
+    transition: opacity 0.2s;
+  }
+  .print-btn:hover { opacity: 0.85; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Kritika Mitra</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrapper hero-inner">
+    <div class="hero-eyebrow">Senior Creative Strategist &amp; Content Lead</div>
+    <h1>Kritika<br><em>Mitra</em></h1>
+    <p class="hero-desc">
+      I build creative systems that scale — at the intersection of performance data, content strategy, and audience psychology. 4 years turning user research into creative that converts.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">+20%</div>
+        <div class="stat-label">Organic install lift (ASO)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">+10%</div>
+        <div class="stat-label">CTR improvement</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">160</div>
+        <div class="stat-label">Concepts/month</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">+45%</div>
+        <div class="stat-label">Output via AI workflows</div>
+      </div>
+    </div>
+    <div class="hero-contact">
+      <a href="mailto:kritika.mitra27@gmail.com">kritika.mitra27@gmail.com</a>
+      <a href="https://www.linkedin.com/in/kritikamitra/" target="_blank">LinkedIn</a>
+      <span style="color:var(--mid)">+91 89481 79407</span>
+      <span style="color:var(--mid)">Bangalore, India</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="wrapper">
+    <div class="section-label">About</div>
+    <h2 class="section-title">Performance thinking.<br>Editorial rigour.</h2>
+    <div class="about-body">
+      <p>I'm a creative strategist with 4 years building and scaling growth programmes for mobile games and B2B SaaS products. My work sits at the intersection of performance data, content systems, and audience psychology — translating what users actually respond to into creative that converts.</p>
+      <p>I've rebuilt ASO strategies from scratch, driven a <strong>20% organic install lift</strong>, improved CTR by <strong>10%</strong> across paid campaigns, and scaled monthly creative output by <strong>45%</strong> using AI-assisted workflows. I manage a team of 3 — and am currently expanding my direct campaign strategy ownership to AppLovin, Unity, Google Ads, and Meta.</p>
+      <p>I believe good creative starts with understanding users — not assumptions about them. Every framework I build is grounded in research, tested with data, and iterated until it works.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="section" id="expertise">
+  <div class="wrapper">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">What I do</h2>
+    <div class="expertise-grid">
+      <div class="expertise-card">
+        <h3>UA Creative Strategy</h3>
+        <p>End-to-end creative ownership across Meta, Google, AppLovin, and Unity — from audience research and competitive analysis through brief, production, and performance review.</p>
+      </div>
+      <div class="expertise-card">
+        <h3>App Store Optimisation</h3>
+        <p>Full ASO pipeline: icons, screenshots, feature graphics, store descriptions, and trailers. I approach ASO as a product marketing problem — making every listing element answer the user's intent clearly.</p>
+      </div>
+      <div class="expertise-card">
+        <h3>Content Strategy & Systems</h3>
+        <p>Building content pillars, publishing cadences, and review frameworks that scale quality without micromanagement. Briefs that designers and writers can actually execute from.</p>
+      </div>
+      <div class="expertise-card">
+        <h3>UX Writing & In-App Content</h3>
+        <p>Onboarding flows, error states, microcopy, and instructional content designed with the user's mental model in mind — in collaboration with product and engineering teams.</p>
+      </div>
+      <div class="expertise-card">
+        <h3>Paid Campaign Content Strategy</h3>
+        <p>Building content calendars for paid ad campaigns across mobile games — setting creative briefs, analysing performance data (IPM, CTR, CPM, IR) to optimise concepts, and ensuring every creative meets market quality standards and stays aligned with platform trends. Currently expanding campaign ownership to AppLovin, Unity, Google Ads, and Meta.</p>
+      </div>
+      <div class="expertise-card">
+        <h3>AI-Assisted Production</h3>
+        <p>Midjourney, ChatGPT, and Claude integrated into creative workflows — increasing monthly output volume by 45% without adding headcount. Focused on scaling production speed while maintaining quality and brand consistency across 4 live game titles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="section" id="work">
+  <div class="wrapper">
+    <div class="section-label">Case Studies</div>
+    <h2 class="section-title">Selected work</h2>
+
+    <!-- CASE 1 -->
+    <div class="case-block">
+      <div class="case-meta">
+        <div class="case-meta-item">
+          <div class="case-meta-label">Company</div>
+          <div class="case-meta-value">PlaySimple Games</div>
+        </div>
+        <div class="case-meta-item">
+          <div class="case-meta-label">Role</div>
+          <div class="case-meta-value">ASO Strategy Lead</div>
+        </div>
+        <div class="case-meta-item">
+          <div class="case-meta-label">Outcome</div>
+          <div class="case-outcome-value">+20% organic installs</div>
+        </div>
+      </div>
+      <h3 class="case-title">ASO Rebuild — Daily Themed Crosswords</h3>
+      <div class="case-grid">
+        <div class="case-col">
+          <h4>The Challenge</h4>
+          <p>Daily Themed Crosswords had strong existing users but underperforming organic discovery. The app store listing had not been systematically reviewed against competitor benchmarks or user expectations. Organic installs were flat despite a healthy product.</p>
+        </div>
+        <div class="case-col">
+          <h4>The Approach</h4>
+          <p>Started with user research — reviewing app store ratings and feedback to understand what existing players valued most. Conducted competitive analysis across top word game titles to identify positioning gaps and visual conventions. Built a new ASO hypothesis: lean into the 'themed' differentiator more clearly and appeal to a broader casual puzzle audience. Ran structured A/B tests across icon variants, screenshot sequences, store descriptions, and trailers.</p>
+        </div>
+        <div class="case-col">
+          <h4>The Outcome</h4>
+          <p>The revised listing drove a <strong>20% increase in organic installs</strong> — establishing a repeatable ASO testing process rolled out across the full 4-game portfolio. The redesign also improved social media engagement as a new audience segment discovered the game through organic search.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-divider"></div>
+
+    <!-- CASE 2 -->
+    <div class="case-block">
+      <div class="case-meta">
+        <div class="case-meta-item">
+          <div class="case-meta-label">Company</div>
+          <div class="case-meta-value">OnBlick Inc.</div>
+        </div>
+        <div class="case-meta-item">
+          <div class="case-meta-label">Role</div>
+          <div class="case-meta-value">UX Writer &amp; Content Strategist</div>
+        </div>
+        <div class="case-meta-item">
+          <div class="case-meta-label">Outcome</div>
+          <div class="case-outcome-value">+12% organic traffic in 3 months</div>
+        </div>
+      </div>
+      <h3 class="case-title">In-App Content Redesign — OnBlick HR SaaS</h3>
+      <div class="case-grid">
+        <div class="case-col">
+          <h4>The Challenge</h4>
+          <p>OnBlick's HR SaaS product had complex onboarding flows and in-app instructional content that had grown organically with the product — inconsistent in tone, unclear in hierarchy, and frustrating for non-technical HR users who were the core audience.</p>
+        </div>
+        <div class="case-col">
+          <h4>The Approach</h4>
+          <p>Audited the full in-app content: onboarding sequences, error messages, empty states, tooltips, and instructional copy. Identified the 20% of content causing 80% of user confusion based on support ticket patterns. Worked directly with product managers and developers to rewrite the highest-friction flows. Established a brand voice guide so future copy could be made consistently without a writer at every touchpoint. Built an SEO content strategy in parallel — long-form articles and product-led blog content targeting HR decision-makers.</p>
+        </div>
+        <div class="case-col">
+          <h4>The Outcome</h4>
+          <p>The app content redesign improved usability scores and reduced activation drop-off. The SEO content programme grew <strong>organic traffic by 12% in 3 months</strong> — establishing a content foundation that continued to compound after the initial build.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WRITING SAMPLE -->
+<section class="section" id="writing">
+  <div class="wrapper">
+    <div class="section-label">Writing Sample</div>
+    <h2 class="section-title">Thinking on the page</h2>
+    <div class="writing-header">
+      <h3>How Performance Data Changed the Way I Write for Users</h3>
+      <p class="writing-note">Originally written as an internal piece. Reproduced here as a writing and thinking sample.</p>
+    </div>
+    <div class="writing-body">
+      <p>When I first began working with games, I had a very different mindset about how to approach users. I assumed gaming meant flashy designs, fancy language, and crazy ideas. It wasn't that simple.</p>
+      <p>Ad creatives rely on basic infrastructure: a video that resembles the actual game but looks attractive enough for new users, an understanding of data to explain why users click what they click, and enough authenticity to make the ad believable — so users stay after they install. All of that paid acquisition goes to waste if someone clicks an ad and finds a listing that looks nothing like the product they expected.</p>
+      <p>It took many creative iterations to understand the sweet spot for our audience. I started with research, then tested my hypothesis with different ingredients until I found a formula that worked.</p>
+
+      <div class="principles">
+        <li><strong>Clarity</strong> — be clear enough for a user from any background to catch their attention.</li>
+        <li><strong>Storytelling</strong> — people are more likely to stay if there's a narrative to follow.</li>
+        <li><strong>Trustability</strong> — you can't sell a yoga mat by claiming it will make you fit. Be real about what the product does.</li>
+        <li><strong>Design</strong> — Rapido's red 'cancel ride' button was smart for the company and frustrating for users. Every design decision has two audiences.</li>
+        <li><strong>Say less</strong> — in this attention economy, less is more. Be precise.</li>
+      </div>
+
+      <p>If you believe data has nothing to do with creativity, think again. You cannot make the right creative decisions unless you know your audience. Pay attention to every rating, every complaint, every feedback signal you can find. People are open about their opinions. We just need to be paying attention.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="wrapper">
+    <div class="contact-grid">
+      <div>
+        <div class="section-label">Contact</div>
+        <h2 class="contact-headline">Let's<br><em>work</em><br>together.</h2>
+      </div>
+      <div class="contact-links" style="padding-top: 2.5rem;">
+        <a href="mailto:kritika.mitra27@gmail.com" class="contact-link">
+          <span class="contact-link-label">Email</span>
+          <span>kritika.mitra27@gmail.com</span>
+        </a>
+        <a href="https://www.linkedin.com/in/kritikamitra/" target="_blank" class="contact-link">
+          <span class="contact-link-label">LinkedIn</span>
+          <span>linkedin.com/in/kritikamitra</span>
+        </a>
+        <div class="contact-link" style="cursor:default;">
+          <span class="contact-link-label">Phone</span>
+          <span>+91 89481 79407</span>
+        </div>
+        <div class="contact-link" style="cursor:default;">
+          <span class="contact-link-label">Location</span>
+          <span>Bangalore, India</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Kritika Mitra &nbsp;·&nbsp; Bangalore, India
+</footer>
+
+
+
+</body>
+</html>
